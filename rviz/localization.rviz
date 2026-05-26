@@ -1,0 +1,85 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 1
+      Class: rviz/Grid
+      Color: 80; 80; 80
+      Enabled: true
+      Name: Grid
+      Plane: XY
+      Cell Size: 1
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /environment_markers
+      Name: "Room + Tags"
+      Namespaces: {}
+
+    - Class: rviz/Marker
+      Enabled: true
+      Marker Topic: /particle_cloud
+      Name: "Particles (weight-coloured)"
+      Namespaces: {}
+      Queue Size: 5
+
+    - Class: rviz/Path
+      Buffer Length: 1
+      Color: 220; 50; 50
+      Enabled: true
+      Head Diameter: 0.10
+      Head Length: 0.07
+      Line Style: Lines
+      Line Width: 0.04
+      Name: "Odometry Path (red)"
+      Topic: /odom_path
+
+    - Class: rviz/Path
+      Buffer Length: 1
+      Color: 30; 120; 255
+      Enabled: true
+      Line Style: Lines
+      Line Width: 0.06
+      Name: "Filter Estimate Path (blue)"
+      Topic: /pf_path
+
+    - Class: rviz/Pose
+      Axes Length: 0.6
+      Axes Radius: 0.04
+      Color: 30; 120; 255
+      Enabled: true
+      Name: "PF Pose Estimate"
+      Topic: /pf_pose_est
+      Shape: Arrow
+
+    - Class: rviz/RobotModel
+      Enabled: true
+      Name: Robot Model
+      Robot Description: robot_description
+
+  Global Options:
+    Background Color: 20; 20; 20
+    Fixed Frame: map
+    Frame Rate: 30
+
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Name: "Top-down (localization view)"
+      Near Clip Distance: 0.01
+      Scale: 55
+      Target Frame: map
+      X: 0
+      Y: 0

@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="ar_room">
+
+    <!-- Lighting -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Physics -->
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+    <!-- ============================================================ -->
+    <!-- Room walls  (10 m x 8 m, 3 m tall, 0.2 m thick)            -->
+    <!-- x in [-5, 5], y in [-4, 4]                                  -->
+    <!-- ============================================================ -->
+
+    <!-- North wall  y=4 -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 4.1 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col">
+          <geometry><box><size>10.4 0.2 3.0</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>10.4 0.2 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South wall  y=-4 -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -4.1 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col">
+          <geometry><box><size>10.4 0.2 3.0</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>10.4 0.2 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East wall  x=5 -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>5.1 0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col">
+          <geometry><box><size>0.2 8.0 3.0</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 8.0 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West wall  x=-5 -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-5.1 0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col">
+          <geometry><box><size>0.2 8.0 3.0</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 8.0 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!-- AR Tags  (0.3 m x 0.3 m colored markers, flush on wall)     -->
+    <!-- Orange/yellow so they stand out                              -->
+    <!-- ============================================================ -->
+
+    <!-- Tag 0: North wall, x=-3 -->
+    <model name="ar_tag_0">
+      <static>true</static>
+      <pose>-3.0 4.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.3 0.05 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 1: North wall, x=1.5 -->
+    <model name="ar_tag_1">
+      <static>true</static>
+      <pose>1.5 4.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.3 0.05 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 2: South wall, x=-1.5 -->
+    <model name="ar_tag_2">
+      <static>true</static>
+      <pose>-1.5 -4.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.3 0.05 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 3: South wall, x=2.5 -->
+    <model name="ar_tag_3">
+      <static>true</static>
+      <pose>2.5 -4.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.3 0.05 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 4: East wall, y=-2 -->
+    <model name="ar_tag_4">
+      <static>true</static>
+      <pose>5.0 -2.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.05 0.3 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 5: East wall, y=1 -->
+    <model name="ar_tag_5">
+      <static>true</static>
+      <pose>5.0 1.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.05 0.3 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 6: West wall, y=-1 -->
+    <model name="ar_tag_6">
+      <static>true</static>
+      <pose>-5.0 -1.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.05 0.3 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag 7: West wall, y=2 -->
+    <model name="ar_tag_7">
+      <static>true</static>
+      <pose>-5.0 2.0 1.2 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.05 0.3 0.3</size></box></geometry>
+          <material>
+            <ambient>1.0 0.5 0.0 1</ambient>
+            <diffuse>1.0 0.5 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

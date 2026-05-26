@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -e
+
+PKG_NAME="particle_filter_localization"
+CATKIN_WS="${CATKIN_WS:-$HOME/catkin_ws}"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PKG_LINK="$CATKIN_WS/src/$PKG_NAME"
+BACKUP_DIR="$CATKIN_WS/package_backups"
+
+mkdir -p "$CATKIN_WS/src"
+mkdir -p "$BACKUP_DIR"
+
+for OLD_BACKUP in "$CATKIN_WS"/src/"$PKG_NAME".backup.*; do
+  [ -e "$OLD_BACKUP" ] || continue
+  echo "Moving old package backup out of src: $OLD_BACKUP"
+  mv "$OLD_BACKUP" "$BACKUP_DIR/"
+done
+
+if [ -L "$PKG_LINK" ]; then
+  CURRENT_TARGET="$(readlink -f "$PKG_LINK")"
+  if [ "$CURRENT_TARGET" != "$REPO_DIR" ]; then
+    echo "Updating symlink: $PKG_LINK -> $REPO_DIR"
+    ln -sfn "$REPO_DIR" "$PKG_LINK"
+  fi
+elif [ -e "$PKG_LINK" ]; then
+  BACKUP_PATH="$BACKUP_DIR/$PKG_NAME.backup.$(date +%Y%m%d_%H%M%S)"
+  echo "$PKG_LINK already exists and is not a symlink."
+  echo "Moving existing copy to: $BACKUP_PATH"
+  mv "$PKG_LINK" "$BACKUP_PATH"
+  echo "Creating symlink: $PKG_LINK -> $REPO_DIR"
+  ln -s "$REPO_DIR" "$PKG_LINK"
+else
+  echo "Creating symlink: $PKG_LINK -> $REPO_DIR"
+  ln -s "$REPO_DIR" "$PKG_LINK"
+fi
+
+cd "$CATKIN_WS"
+catkin_make
+source "$CATKIN_WS/devel/setup.bash"
+export DISABLE_ROS1_EOL_WARNINGS=1
+if [ "${FULLRUN_SKIP_CLEANUP:-0}" != "1" ]; then
+  echo "Stopping old Gazebo/RViz/roslaunch processes for a clean run..."
+  pkill -f "roslaunch.*particle_filter_localization.*full.launch" 2>/dev/null || true
+  pkill -f "gzserver" 2>/dev/null || true
+  pkill -f "gzclient" 2>/dev/null || true
+  pkill -f "rviz.*localization.rviz" 2>/dev/null || true
+  sleep 2
+fi
+
+roslaunch particle_filter_localization full.launch "$@"

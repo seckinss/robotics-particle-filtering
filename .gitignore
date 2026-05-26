@@ -1,0 +1,55 @@
+# ROS / catkin build outputs
+build/
+devel/
+install/
+logs/
+log/
+.catkin_tools/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ROS runtime data and recordings
+*.bag
+*.bag.active
+*.db3
+*.mcap
+.ros/
+
+# Gazebo runtime files
+*.log
+*.world.save
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
+secrets.*
+
+# Editor and OS-local files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives and temporary files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+tmp/
+temp/

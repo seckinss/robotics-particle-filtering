@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -e
+
+rosrun particle_filter_localization wasd_teleop.py

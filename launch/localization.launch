@@ -1,0 +1,58 @@
+<!--
+  Launches the localization stack (run AFTER simulation.launch):
+    - AR tag detector (simulated)
+    - Particle filter
+    - Visualizer
+    - RViz
+-->
+<launch>
+  <arg name="tag_map_file"
+       default="$(find particle_filter_localization)/config/tag_map.yaml"/>
+
+  <!-- Static transform: map -> odom (we start both at origin) -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="map_to_odom"
+        args="0 0 0 0 0 0 map odom"/>
+
+  <!-- Simulated AR detector -->
+  <node name="ar_detector" pkg="particle_filter_localization" type="ar_detector.py"
+        output="screen">
+    <param name="tag_map_file"    value="$(arg tag_map_file)"/>
+    <param name="camera_fov_half" value="0.698"/>
+    <param name="max_range"       value="6.0"/>
+    <param name="detection_prob"  value="0.85"/>
+    <param name="sigma_distance"  value="0.25"/>
+    <param name="sigma_bearing"   value="0.12"/>
+    <param name="rate"            value="5.0"/>
+  </node>
+
+  <!-- Particle filter -->
+  <node name="particle_filter" pkg="particle_filter_localization" type="particle_filter.py"
+        output="screen">
+    <param name="tag_map_file"             value="$(arg tag_map_file)"/>
+    <param name="num_particles"            value="1000"/>
+    <param name="alpha1"                   value="0.15"/>
+    <param name="alpha2"                   value="0.10"/>
+    <param name="alpha3"                   value="0.15"/>
+    <param name="alpha4"                   value="0.05"/>
+    <param name="sigma_distance"           value="0.30"/>
+    <param name="sigma_bearing"            value="0.15"/>
+    <param name="camera_fov_half"          value="0.698"/>
+    <param name="max_range"                value="6.0"/>
+    <param name="random_particle_fraction" value="0.05"/>
+    <param name="min_trans"                value="0.02"/>
+    <param name="min_rot"                  value="0.02"/>
+    <param name="max_pf_path_jump"         value="2.5"/>
+  </node>
+
+  <!-- Visualizer -->
+  <node name="visualizer" pkg="particle_filter_localization" type="visualizer.py"
+        output="screen">
+    <param name="tag_map_file" value="$(arg tag_map_file)"/>
+  </node>
+
+  <!-- RViz -->
+  <node name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find particle_filter_localization)/rviz/localization.rviz"
+        required="false" output="screen"/>
+
+</launch>
