@@ -4,12 +4,28 @@
   <arg name="robot_y"   default="-1.0"/>
   <arg name="robot_yaw" default="0.7"/>
 
+  <!-- true: real camera + OpenCV ArUco (loads the textured ArUco world).
+       false: simulated ground-truth detector + plain-box world (default). -->
+  <arg name="use_real_camera" default="true"/>
+
+  <!-- Pick the world that matches the sensor: textured markers are only
+       needed (and only decodable) when the real camera path is active. -->
+  <arg name="world_name"
+       value="$(find particle_filter_localization)/worlds/ar_room_aruco.world"
+       if="$(arg use_real_camera)"/>
+  <arg name="world_name"
+       value="$(find particle_filter_localization)/worlds/ar_room.world"
+       unless="$(arg use_real_camera)"/>
+
   <include file="$(find particle_filter_localization)/launch/simulation.launch">
-    <arg name="robot_x"   value="$(arg robot_x)"/>
-    <arg name="robot_y"   value="$(arg robot_y)"/>
-    <arg name="robot_yaw" value="$(arg robot_yaw)"/>
+    <arg name="robot_x"    value="$(arg robot_x)"/>
+    <arg name="robot_y"    value="$(arg robot_y)"/>
+    <arg name="robot_yaw"  value="$(arg robot_yaw)"/>
+    <arg name="world_name" value="$(arg world_name)"/>
   </include>
 
   <!-- Localization nodes: they subscribe to topics and self-synchronise with Gazebo -->
-  <include file="$(find particle_filter_localization)/launch/localization.launch"/>
+  <include file="$(find particle_filter_localization)/launch/localization.launch">
+    <arg name="use_real_camera" value="$(arg use_real_camera)"/>
+  </include>
 </launch>

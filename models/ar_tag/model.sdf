@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <!--
+    ArUco AR tag plaque, 0.30 m x 0.30 m, 0.02 m thick.
+
+    The marker pattern faces +X in the model frame.  In ar_room_aruco.world
+    each instance is placed with yaw = the tag's "facing" angle from
+    config/tag_map.yaml, so the printed face points into the room:
+        West  wall  facing 0       -> pattern points +X (east, into room)
+        East  wall  facing pi      -> pattern points -X (west, into room)
+        South wall  facing  pi/2   -> pattern points +Y (north, into room)
+        North wall  facing -pi/2   -> pattern points -Y (south, into room)
+
+    The texture (materials/textures/aruco_0.png) must be generated with
+    scripts/make_aruco_marker.py; see docs/REAL_CAMERA.md.
+  -->
+  <model name="ar_tag">
+    <static>true</static>
+    <link name="link">
+      <visual name="marker">
+        <!-- Thin in X so the 0.3 x 0.3 face carries the marker. -->
+        <geometry>
+          <box><size>0.02 0.30 0.30</size></box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://ar_tag/materials/scripts</uri>
+            <uri>model://ar_tag/materials/textures</uri>
+            <name>ArTag/Marker</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

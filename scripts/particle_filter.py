@@ -25,6 +25,7 @@ This is the correct marginalisation over the unknown tag identity.
 """
 
 import math
+import threading
 import numpy as np
 import yaml
 
@@ -258,10 +259,20 @@ class ParticleFilterNode:
         self.pf_path   = Path(); self.pf_path.header.frame_id   = "map"
         self.last_pf_pose = None
 
+        self._lock = threading.Lock()
+
         rospy.Subscriber("odom",         Odometry,    self._odom_cb,      queue_size=5)
         rospy.Subscriber("ar_detection", ARDetection, self._detection_cb, queue_size=5)
 
+        # Republish particle cloud at steady 10 Hz so it stays visible even when
+        # the real camera sensor produces sparse detections and odom is still.
+        rospy.Timer(rospy.Duration(0.1), self._timer_publish_cb)
+
         rospy.loginfo("Particle filter ready (%d particles)", N)
+
+    def _timer_publish_cb(self, _event):
+        with self._lock:
+            self._publish_all(rospy.Time.now(), self.pf.weights)
 
     # ------------------------------------------------------------------
     def _odom_yaw(self, odom):
@@ -297,21 +308,23 @@ class ParticleFilterNode:
         if math.hypot(dx_r, dy_r) < self.min_trans and abs(dyaw) < self.min_rot:
             return
 
-        self.pf.predict(dx_r, dy_r, dyaw)
-        self.prev_odom = msg
+        with self._lock:
+            self.pf.predict(dx_r, dy_r, dyaw)
+            self.prev_odom = msg
 
-        self.odom_x   = cx
-        self.odom_y   = cy
-        self.odom_yaw = cyaw
+            self.odom_x   = cx
+            self.odom_y   = cy
+            self.odom_yaw = cyaw
 
-        self._publish_all(msg.header.stamp, self.pf.weights)
+            self._publish_all(msg.header.stamp, self.pf.weights)
 
     def _detection_cb(self, msg):
-        self.pf.update(msg.distance, msg.bearing)
-        # Publish the weighted posterior before resampling resets weights to uniform.
-        # This keeps particle colors and the pose estimate aligned with the particles.
-        self._publish_all(msg.header.stamp, self.pf.weights)
-        self.pf.resample()
+        with self._lock:
+            self.pf.update(msg.distance, msg.bearing)
+            # Publish the weighted posterior before resampling resets weights to uniform.
+            # This keeps particle colors and the pose estimate aligned with the particles.
+            self._publish_all(msg.header.stamp, self.pf.weights)
+            self.pf.resample()
 
     # ------------------------------------------------------------------
     def _publish_all(self, stamp, weights):
@@ -344,7 +357,7 @@ class ParticleFilterNode:
         m.action = Marker.ADD
         m.pose.orientation.w = 1.0
         m.scale.x = m.scale.y = m.scale.z = 0.10
-        m.lifetime = rospy.Duration(0.6)
+        m.lifetime = rospy.Duration(0.5)
 
         w_norm = weights / (weights.max() + 1e-300)   # normalise to [0,1]
         for i in range(N):

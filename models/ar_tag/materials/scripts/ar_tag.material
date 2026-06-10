@@ -1,0 +1,24 @@
+// Ogre material for the ArUco AR tag plaque.
+// The texture (aruco_0.png) is a DICT_4X4_50 id-0 marker, generated with
+//   rosrun particle_filter_localization make_aruco_marker.py
+// which writes it to ../textures/aruco_0.png  (see docs/REAL_CAMERA.md).
+
+material ArTag/Marker
+{
+  technique
+  {
+    pass
+    {
+      // Fully lit white base so the printed pattern shows its true contrast.
+      ambient  1.0 1.0 1.0 1.0
+      diffuse  1.0 1.0 1.0 1.0
+      specular 0.0 0.0 0.0 1.0 0.0
+
+      texture_unit
+      {
+        texture aruco_0.png
+        filtering none          // crisp black/white edges -> reliable decode
+      }
+    }
+  }
+}

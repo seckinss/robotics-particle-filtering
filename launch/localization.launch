@@ -9,13 +9,20 @@
   <arg name="tag_map_file"
        default="$(find particle_filter_localization)/config/tag_map.yaml"/>
 
+  <!-- false: simulated ground-truth detector (default, always reliable).
+       true : real OpenCV ArUco detector decoding the camera image.
+       Pair true with the textured world (full.launch does this for you). -->
+  <arg name="use_real_camera" default="true"/>
+
   <!-- Static transform: map -> odom (we start both at origin) -->
   <node pkg="tf2_ros" type="static_transform_publisher" name="map_to_odom"
         args="0 0 0 0 0 0 map odom"/>
 
-  <!-- Simulated AR detector -->
+  <!-- ============================================================= -->
+  <!-- Sensor option A: simulated AR detector (ground truth)         -->
+  <!-- ============================================================= -->
   <node name="ar_detector" pkg="particle_filter_localization" type="ar_detector.py"
-        output="screen">
+        output="screen" unless="$(arg use_real_camera)">
     <param name="tag_map_file"    value="$(arg tag_map_file)"/>
     <param name="camera_fov_half" value="0.698"/>
     <param name="max_range"       value="6.0"/>
@@ -23,6 +30,22 @@
     <param name="sigma_distance"  value="0.25"/>
     <param name="sigma_bearing"   value="0.12"/>
     <param name="rate"            value="5.0"/>
+  </node>
+
+  <!-- ============================================================= -->
+  <!-- Sensor option B: real camera -> OpenCV ArUco detector         -->
+  <!-- (cv2.aruco + cv_bridge, no extra ROS packages)                -->
+  <!-- ============================================================= -->
+  <node name="aruco_camera_detector" pkg="particle_filter_localization"
+        type="aruco_camera_detector.py" output="screen"
+        if="$(arg use_real_camera)">
+    <param name="dictionary"        value="DICT_4X4_50"/>
+    <!-- black marker side in meters (texture pads 0.30 m plaque to 80%) -->
+    <param name="marker_length"     value="0.24"/>
+    <param name="max_range"         value="6.0"/>
+    <param name="camera_fov_half"   value="0.698"/>
+    <param name="image_topic"       value="/camera/image_raw"/>
+    <param name="camera_info_topic" value="/camera/camera_info"/>
   </node>
 
   <!-- Particle filter -->

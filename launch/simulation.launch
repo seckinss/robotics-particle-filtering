@@ -10,9 +10,18 @@
   <arg name="robot_y"   default="-1.0"/>
   <arg name="robot_yaw" default="0.7"/>
 
+  <!-- World to load. Default is the plain-box room used by the simulated
+       detector; full.launch swaps in ar_room_aruco.world for the real camera. -->
+  <arg name="world_name"
+       default="$(find particle_filter_localization)/worlds/ar_room.world"/>
+
+  <!-- Let Gazebo find model://ar_tag (the textured ArUco marker plaque). -->
+  <env name="GAZEBO_MODEL_PATH"
+       value="$(find particle_filter_localization)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+
   <!-- Gazebo (headless = false to show GUI) -->
   <include file="$(find gazebo_ros)/launch/empty_world.launch">
-    <arg name="world_name" value="$(find particle_filter_localization)/worlds/ar_room.world"/>
+    <arg name="world_name" value="$(arg world_name)"/>
     <arg name="paused"     value="false"/>
     <arg name="use_sim_time" value="true"/>
     <arg name="headless"   value="false"/>

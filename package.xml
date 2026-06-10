@@ -31,4 +31,9 @@
   <exec_depend>xacro</exec_depend>
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>message_runtime</exec_depend>
+
+  <!-- Real-camera (bonus) path: aruco_camera_detector.py reads the camera
+       image with OpenCV's cv2.aruco and converts detections into ARDetection. -->
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
 </package>

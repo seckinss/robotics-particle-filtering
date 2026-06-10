@@ -129,6 +129,23 @@ You can choose the robot start pose:
 roslaunch particle_filter_localization full.launch robot_x:=1.5 robot_y:=-1.0 robot_yaw:=0.7
 ```
 
+### Real camera detection (optional / bonus)
+
+By default the detector is simulated (computed from Gazebo ground truth). You can
+instead run **real fiducial detection** with OpenCV ArUco on the robot camera
+image — same multi-hypothesis filter, just a real sensor:
+
+```bash
+# one-time: generate the marker texture
+python3 scripts/make_aruco_marker.py
+# then:
+roslaunch particle_filter_localization full.launch use_real_camera:=true
+```
+
+This loads a world whose wall tags carry actual ArUco markers (all ID 0) and runs
+`aruco_camera_detector.py` (cv2.aruco + cv_bridge, no extra packages) into the
+unchanged particle filter.
+
 ## Control The Robot
 
 Open a second terminal, source the workspace, then run the custom controller:

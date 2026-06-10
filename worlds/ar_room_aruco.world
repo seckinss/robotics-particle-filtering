@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<!--
+  Same room as ar_room.world, but the 8 wall tags are real ArUco markers
+  (model://ar_tag) instead of plain orange boxes.  Use this world together with
+  use_real_camera:=true so the OpenCV ArUco detector can decode the markers from
+  the robot camera image.
+
+  Each tag is placed at its config/tag_map.yaml position with yaw = "facing",
+  so the printed marker face points into the room.  Requires GAZEBO_MODEL_PATH
+  to include <pkg>/models (set automatically by simulation.launch).
+-->
+<sdf version="1.6">
+  <world name="ar_room_aruco">
+
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <!-- Extra light so the markers are evenly lit for reliable decoding. -->
+    <light name="fill_light" type="directional">
+      <pose>0 0 6 0 0 0</pose>
+      <diffuse>0.6 0.6 0.6 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.2 0.2 -1</direction>
+    </light>
+
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+    <!-- ===================== Room walls (10 x 8 x 3 m) ===================== -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 4.1 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10.4 0.2 3.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>10.4 0.2 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -4.1 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>10.4 0.2 3.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>10.4 0.2 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>5.1 0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 8.0 3.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 8.0 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-5.1 0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 8.0 3.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 8.0 3.0</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================== AR tags (all marker ID 0) =====================
+         pose = "x y z 0 0 facing"  (facing from config/tag_map.yaml)        -->
+
+    <!-- T0: North wall, faces south -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_0</name>
+      <pose>-3.0 4.0 1.2 0 0 -1.5708</pose>
+    </include>
+
+    <!-- T1: North wall, faces south -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_1</name>
+      <pose>1.5 4.0 1.2 0 0 -1.5708</pose>
+    </include>
+
+    <!-- T2: South wall, faces north -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_2</name>
+      <pose>-1.5 -4.0 1.2 0 0 1.5708</pose>
+    </include>
+
+    <!-- T3: South wall, faces north -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_3</name>
+      <pose>2.5 -4.0 1.2 0 0 1.5708</pose>
+    </include>
+
+    <!-- T4: East wall, faces west -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_4</name>
+      <pose>5.0 -2.0 1.2 0 0 3.1416</pose>
+    </include>
+
+    <!-- T5: East wall, faces west -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_5</name>
+      <pose>5.0 1.0 1.2 0 0 3.1416</pose>
+    </include>
+
+    <!-- T6: West wall, faces east -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_6</name>
+      <pose>-5.0 -1.0 1.2 0 0 0.0</pose>
+    </include>
+
+    <!-- T7: West wall, faces east -->
+    <include>
+      <uri>model://ar_tag</uri>
+      <name>ar_tag_7</name>
+      <pose>-5.0 2.0 1.2 0 0 0.0</pose>
+    </include>
+
+  </world>
+</sdf>

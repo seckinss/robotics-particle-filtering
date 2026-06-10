@@ -42,9 +42,11 @@ install(PROGRAMS
   scripts/particle_filter.py
   scripts/visualizer.py
   scripts/wasd_teleop.py
+  scripts/aruco_camera_detector.py
+  scripts/make_aruco_marker.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
-install(DIRECTORY launch worlds urdf config rviz
+install(DIRECTORY launch worlds urdf config rviz models
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
